@@ -3,19 +3,24 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/svg+xml" href="images/pocket-primary.svg" />
+<meta name="theme-color" content="#252759" />
+<link rel="apple-touch-icon" href="images/povtee-touch.png" />
+<meta property="og:image" content="https://thepovtee.com/images/povtee-share.png" />
+<meta property="og:image:alt" content="POV Tee smiling pocket logo on indigo" />
 <title>The POV Tee | Hands Free. Point of You.</title>
 <meta name="description" content="The world's first center pocket tee. Holds your phone securely so you can record completely hands free." />
 <style>
   :root{
-    --bg:#0e0f13;
-    --bg-soft:#16181f;
-    --card:#1b1e27;
-    --ink:#f4f5f7;
-    --muted:#9aa1ad;
-    --line:#282c38;
-    --brand:#ff5a3c;
-    --brand-2:#ffb03a;
-    --accent:#6ee7c7;
+    --bg:#141630;
+    --bg-soft:#1c2048;
+    --card:#252759;
+    --ink:#faf9f2;
+    --muted:#bec9e5;
+    --line:#404579;
+    --brand:#258ada;
+    --brand-2:#93d7ff;
+    --accent:#93d7ff;
     --radius:18px;
     --shadow:0 20px 60px rgba(0,0,0,.45);
     --maxw:1120px;
@@ -27,8 +32,8 @@
     font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     color:var(--ink);
     background:
-      radial-gradient(1200px 600px at 80% -10%, rgba(255,90,60,.18), transparent 60%),
-      radial-gradient(900px 500px at -10% 20%, rgba(110,231,199,.12), transparent 55%),
+      radial-gradient(1200px 600px at 80% -10%, rgba(37,138,218,.18), transparent 60%),
+      radial-gradient(900px 500px at -10% 20%, rgba(147,215,255,.12), transparent 55%),
       var(--bg);
     line-height:1.55;-webkit-font-smoothing:antialiased;
   }
@@ -40,17 +45,18 @@
     transition:transform .15s ease, box-shadow .2s ease, background .2s ease;
   }
   .btn:active{transform:translateY(1px)}
-  .btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#1a1206;box-shadow:0 10px 30px rgba(255,90,60,.35)}
-  .btn-primary:hover{box-shadow:0 14px 40px rgba(255,90,60,.5)}
+  .btn-primary{background:linear-gradient(135deg,#60baff,var(--brand-2));color:#0a1028;box-shadow:0 10px 30px rgba(37,138,218,.35)}
+  .btn-primary:hover{box-shadow:0 14px 40px rgba(37,138,218,.5)}
   .btn-ghost{background:transparent;border-color:var(--line);color:var(--ink)}
   .btn-ghost:hover{border-color:var(--muted)}
   .eyebrow{display:inline-block;font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--brand-2);font-weight:700;margin-bottom:14px}
 
   /* Header */
-  header.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);background:rgba(14,15,19,.72);border-bottom:1px solid var(--line)}
+  header.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);background:rgba(25,27,64,.72);border-bottom:1px solid var(--line)}
   .nav-inner{display:flex;align-items:center;justify-content:space-between;height:70px}
-  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.02em}
-  .logo .dot{width:11px;height:11px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--brand-2));box-shadow:0 0 14px var(--brand)}
+  .logo{display:block;width:clamp(116px,36vw,166px)}
+  .logo img{display:block;width:100%;height:auto}
+  .footer-brand{margin-bottom:20px;width:134px}
   nav.links{display:flex;gap:30px;align-items:center}
   nav.links a{color:var(--muted);font-size:14.5px;font-weight:550}
   nav.links a:hover{color:var(--ink)}
@@ -61,7 +67,6 @@
   .hero{padding:80px 0 40px}
   .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
   .hero h1{font-size:clamp(40px,6.4vw,72px);line-height:.98;letter-spacing:-.03em;margin:0 0 16px;font-weight:820}
-  .hero h1 .grad{background:linear-gradient(120deg,var(--brand),var(--brand-2));-webkit-background-clip:text;background-clip:text;color:transparent}
   .hero .kick{text-transform:uppercase;letter-spacing:.14em;font-weight:700;font-size:15px;color:var(--ink);margin:0 0 22px}
   .hero p.lead{font-size:18.5px;color:var(--muted);max-width:500px;margin:0 0 30px}
   .hero-actions{display:flex;gap:14px;flex-wrap:wrap}
@@ -72,14 +77,15 @@
   @media(max-width:840px){.hero-grid{grid-template-columns:1fr;gap:20px}}
 
   /* Tee illustration */
-  .tee-stage{position:relative;background:linear-gradient(160deg,var(--bg-soft),#0b0c10);border:1px solid var(--line);border-radius:28px;padding:30px;box-shadow:var(--shadow);aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;overflow:hidden}
-  .tee-stage::before{content:"";position:absolute;inset:0;background:radial-gradient(400px 300px at 60% 30%,rgba(255,176,58,.14),transparent 60%)}
+  .tee-stage{position:relative;background:linear-gradient(160deg,var(--bg-soft),#10122b);border:1px solid var(--line);border-radius:28px;padding:30px;box-shadow:var(--shadow);aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .tee-stage::before{content:"";position:absolute;inset:0;background:radial-gradient(400px 300px at 60% 30%,rgba(147,215,255,.14),transparent 60%)}
   .tee-stage svg{width:82%;height:auto;filter:drop-shadow(0 25px 40px rgba(0,0,0,.5));position:relative}
   .tee-stage img{position:relative;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 25px 40px rgba(0,0,0,.5))}
-  .float-tag{position:absolute;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:13px;box-shadow:var(--shadow);display:flex;align-items:center;gap:8px}
+  .float-tag{position:absolute;z-index:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:13px;box-shadow:var(--shadow);display:flex;align-items:center;gap:8px}
   .float-tag .pip{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
-  .tag-1{top:26px;left:22px;animation:float 5s ease-in-out infinite}
-  .tag-2{bottom:34px;right:22px;animation:float 6s ease-in-out infinite}
+  .tag-1{top:14px;left:14px;animation:float 5s ease-in-out infinite}
+  .tag-2{bottom:6px;right:14px;animation:float 6s ease-in-out infinite}
+  @media(max-width:1050px){.float-tag{font-size:11px;padding:5px 9px;animation:none}.tag-1{top:6px}}
   @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
 
   /* Sections */
@@ -91,8 +97,8 @@
   /* Feature cards */
   .features{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;transition:transform .2s ease,border-color .2s ease}
-  .card:hover{transform:translateY(-4px);border-color:#3a3f4f}
-  .card .ic{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(255,90,60,.2),rgba(255,176,58,.15));margin-bottom:16px}
+  .card:hover{transform:translateY(-4px);border-color:#586ba0}
+  .card .ic{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(37,138,218,.2),rgba(147,215,255,.15));margin-bottom:16px}
   .card .ic svg{width:24px;height:24px}
   .card h3{margin:0 0 8px;font-size:19px;font-weight:720}
   .card p{margin:0;color:var(--muted);font-size:15px}
@@ -103,7 +109,7 @@
   .spot-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
   .fits-list{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:14px}
   .fits-list li{display:flex;gap:12px;align-items:center;font-size:15.5px}
-  .fits-list li .chk{flex:none;width:24px;height:24px;border-radius:50%;background:rgba(110,231,199,.15);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}
+  .fits-list li .chk{flex:none;width:24px;height:24px;border-radius:50%;background:rgba(147,215,255,.15);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}
   .dims{display:flex;gap:22px;margin-top:26px;flex-wrap:wrap}
   .dims div b{display:block;font-size:20px;font-weight:800}
   .dims div span{font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
@@ -151,7 +157,7 @@
   @media(max-width:840px){.quotes{grid-template-columns:1fr}}
 
   /* CTA */
-  .cta{background:linear-gradient(135deg,rgba(255,90,60,.16),rgba(255,176,58,.1));border:1px solid var(--line);border-radius:28px;padding:52px;text-align:center}
+  .cta{background:linear-gradient(135deg,rgba(37,138,218,.16),rgba(147,215,255,.1));border:1px solid var(--line);border-radius:28px;padding:52px;text-align:center}
   .cta h2{font-size:clamp(26px,4vw,38px);margin:0 0 12px;letter-spacing:-.02em}
   .cta p{color:var(--muted);margin:0 0 26px;font-size:16px}
   .signup{display:flex;gap:12px;max-width:460px;margin:0 auto;flex-wrap:wrap;justify-content:center}
@@ -168,7 +174,7 @@
 
 <header class="nav">
   <div class="wrap nav-inner">
-    <a href="#" class="logo"><span class="dot"></span> The POV Tee</a>
+    <a href="#" class="logo"><img src="images/pov-tee-reverse.svg" width="682" height="144" alt="The POV Tee" /></a>
     <div class="nav-cta">
       <a href="#buy" class="btn btn-primary">Shop now</a>
     </div>
@@ -180,7 +186,7 @@
   <div class="wrap hero-grid">
     <div>
       <span class="eyebrow">The world's first center pocket tee</span>
-      <h1>The <span class="grad">POV Tee</span>.</h1>
+      <h1>The POV <span style="color:var(--brand-2)">Tee</span>.</h1>
       <p class="kick">Hands free. Point of you.</p>
       <p class="lead">A tee with a center chest pocket built to hold your phone securely, so you can record completely hands free.</p>
       <div class="hero-actions">
@@ -210,32 +216,32 @@
     </div>
     <div class="features">
       <div class="card">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#ffb03a" stroke-width="1.6"><rect x="8" y="3" width="8" height="16" rx="1.6"/><path d="M11 6h2"/></svg></div>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#93d7ff" stroke-width="1.6"><rect x="8" y="3" width="8" height="16" rx="1.6"/><path d="M11 6h2"/></svg></div>
         <h3>Deep secure pocket</h3>
         <p>Holds your phone firmly in place, no bounce.</p>
       </div>
       <div class="card">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#ffb03a" stroke-width="1.6"><circle cx="12" cy="7" r="3"/><path d="M6 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/></svg></div>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#93d7ff" stroke-width="1.6"><circle cx="12" cy="7" r="3"/><path d="M6 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/></svg></div>
         <h3>Hands free recording</h3>
         <p>Made for workouts, travel and content creation.</p>
       </div>
       <div class="card">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#ffb03a" stroke-width="1.6"><path d="M3 9c2-2 4 2 6 0s4-2 6 0 4 2 6 0"/><path d="M3 15c2-2 4 2 6 0s4-2 6 0 4 2 6 0"/></svg></div>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#93d7ff" stroke-width="1.6"><path d="M3 9c2-2 4 2 6 0s4-2 6 0 4 2 6 0"/><path d="M3 15c2-2 4 2 6 0s4-2 6 0 4 2 6 0"/></svg></div>
         <h3>Breathable &amp; comfortable</h3>
         <p>Moisture-wicking fabric for all-day wear.</p>
       </div>
       <div class="card">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#ffb03a" stroke-width="1.6"><path d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4"/><path d="M8 8l8 8M16 8l-8 8"/></svg></div>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#93d7ff" stroke-width="1.6"><path d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4"/><path d="M8 8l8 8M16 8l-8 8"/></svg></div>
         <h3>4-way stretch</h3>
         <p>Moves with you. Built for performance.</p>
       </div>
       <div class="card">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#ffb03a" stroke-width="1.6"><rect x="4" y="6" width="16" height="12" rx="2"/><path d="M4 10h16M4 14h16"/></svg></div>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#93d7ff" stroke-width="1.6"><rect x="4" y="6" width="16" height="12" rx="2"/><path d="M4 10h16M4 14h16"/></svg></div>
         <h3>Soft inner lining</h3>
         <p>Protects your phone from scratches.</p>
       </div>
       <div class="card">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#ffb03a" stroke-width="1.6"><path d="M4 12h16" stroke-dasharray="3 3"/><path d="M4 7h16M4 17h16" opacity=".4"/></svg></div>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#93d7ff" stroke-width="1.6"><path d="M4 12h16" stroke-dasharray="3 3"/><path d="M4 7h16M4 17h16" opacity=".4"/></svg></div>
         <h3>Reinforced stitching</h3>
         <p>Durable construction for everyday use.</p>
       </div>
@@ -248,12 +254,12 @@
   <div class="wrap spot-grid">
     <div class="phone-visual">
       <svg viewBox="0 0 300 240" xmlns="http://www.w3.org/2000/svg" aria-label="Phone fits the pocket">
-        <defs><linearGradient id="pv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a3c"/><stop offset="1" stop-color="#ffb03a"/></linearGradient></defs>
+        <defs><linearGradient id="pv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#258ada"/><stop offset="1" stop-color="#93d7ff"/></linearGradient></defs>
         <rect x="90" y="60" width="120" height="150" rx="16" fill="url(#pv)"/>
-        <rect x="90" y="60" width="120" height="30" rx="14" fill="#1a1206" opacity=".2"/>
-        <rect x="115" y="24" width="70" height="150" rx="12" fill="#0e0f13" stroke="#6ee7c7" stroke-width="3"/>
-        <rect x="126" y="40" width="48" height="110" rx="5" fill="#16181f"/>
-        <circle cx="150" cy="36" r="3" fill="#6ee7c7"/>
+        <rect x="90" y="60" width="120" height="30" rx="14" fill="#0a1028" opacity=".2"/>
+        <rect x="115" y="24" width="70" height="150" rx="12" fill="#141630" stroke="#93d7ff" stroke-width="3"/>
+        <rect x="126" y="40" width="48" height="110" rx="5" fill="#1c2048"/>
+        <circle cx="150" cy="36" r="3" fill="#93d7ff"/>
       </svg>
     </div>
     <div>
@@ -365,12 +371,12 @@
       <div class="quote">
         <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
         <p>"Wore it on a 10k run and recorded the whole thing. Steady footage, zero effort."</p>
-        <div class="who"><div class="av" style="background:linear-gradient(135deg,#ffb03a,#ff5a3c)"></div><div><b>Devon K.</b><span>Verified buyer</span></div></div>
+        <div class="who"><div class="av" style="background:linear-gradient(135deg,#93d7ff,#258ada)"></div><div><b>Devon K.</b><span>Verified buyer</span></div></div>
       </div>
       <div class="quote">
         <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
         <p>"Soft, breathable, and the pocket actually holds my Pro Max securely. Bought all four colors."</p>
-        <div class="who"><div class="av" style="background:linear-gradient(135deg,#6ee7c7,#2a6f97)"></div><div><b>Priya S.</b><span>Verified buyer</span></div></div>
+        <div class="who"><div class="av" style="background:linear-gradient(135deg,#93d7ff,#258ada)"></div><div><b>Priya S.</b><span>Verified buyer</span></div></div>
       </div>
     </div>
   </div>
@@ -392,6 +398,7 @@
 </section>
 
 <footer>
+  <div class="wrap"><a class="logo footer-brand" href="#"><img src="images/pov-tee-reverse.svg" width="682" height="144" alt="The POV Tee" /></a></div>
   <div class="wrap foot-bottom">
     <span>&copy; <span id="yr"></span> The POV Tee. Hands Free. Point of You.</span>
     <span>Free shipping over $75 &middot; 30-day returns</span>
